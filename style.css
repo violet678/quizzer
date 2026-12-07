@@ -1,0 +1,104 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: #ffffff; /* Fundo rosado bem clarinho */
+    color: #1f1b24;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+header h1 {
+    color: #2d1b36;
+    margin-bottom: 24px;
+}
+
+/* O quadrado/card com bordas arredondadas */
+.card-quiz {
+    background-color: #ffffff;
+    border: 2px solid #f0dcf5;
+    border-radius: 24px; /* Bordas bem arredondadas */
+    padding: 32px;
+    width: 100%;
+    max-width: 820px;
+    box-shadow: 0 8px 24px rgba(155, 81, 224, 0.08);
+}
+
+.card-quiz h2 {
+    margin-bottom: 24px;
+    color: #5b2c6f;
+    text-transform: capitalize;
+}
+
+/* Divide em 2 colunas: esquerda e direita */
+.colunas-form {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 32px;
+    margin-bottom: 28px;
+}
+
+/* Empilha as perguntas uma embaixo da outra dentro de cada coluna */
+.coluna-esquerda,
+.coluna-direita {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Deixa o texto (label) em cima da caixinha */
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;s
+}
+
+label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #3d2c47;
+}
+
+input,
+select {
+    padding: 10px 14px;
+    border: 1.5px solid #e2c6eb;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    background-color: #beb8c0;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #b83280;
+}
+
+/* Diminui a caixa de texto da série */
+.input-curto {
+    max-width: 180px;
+}
+
+/* Botão principal estilo o da referência */
+.btn-gerar {
+    width: 100%;
+    padding: 14px;
+    background-color: #059669;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-gerar:hover {
+    background-color: #972668;
+}
