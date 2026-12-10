@@ -6,7 +6,7 @@
 }
 
 body {
-    background-color: #ffffff; /* Fundo rosado bem clarinho */
+    background-color: #ffffff; 
     color: #1f1b24;
     display: flex;
     flex-direction: column;
@@ -19,11 +19,11 @@ header h1 {
     margin-bottom: 24px;
 }
 
-/* O quadrado/card com bordas arredondadas */
+
 .card-quiz {
     background-color: #ffffff;
     border: 2px solid #f0dcf5;
-    border-radius: 24px; /* Bordas bem arredondadas */
+    border-radius: 24px;
     padding: 32px;
     width: 100%;
     max-width: 820px;
@@ -36,7 +36,7 @@ header h1 {
     text-transform: capitalize;
 }
 
-/* Divide em 2 colunas: esquerda e direita */
+
 .colunas-form {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
@@ -44,7 +44,7 @@ header h1 {
     margin-bottom: 28px;
 }
 
-/* Empilha as perguntas uma embaixo da outra dentro de cada coluna */
+
 .coluna-esquerda,
 .coluna-direita {
     display: flex;
@@ -52,7 +52,7 @@ header h1 {
     gap: 18px;
 }
 
-/* Deixa o texto (label) em cima da caixinha */
+
 .campo {
     display: flex;
     flex-direction: column;
@@ -80,12 +80,12 @@ select:focus {
     border-color: #b83280;
 }
 
-/* Diminui a caixa de texto da série */
+
 .input-curto {
     max-width: 180px;
 }
 
-/* Botão principal estilo o da referência */
+
 .btn-gerar {
     width: 100%;
     padding: 14px;
