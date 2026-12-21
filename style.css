@@ -23,7 +23,7 @@ header h1 {
 .card-quiz {
     background-color: #ffffff;
     border: 2px solid #f0dcf5;
-    border-radius: 24px;
+    border-radius: 24px; 
     padding: 32px;
     width: 100%;
     max-width: 820px;
@@ -36,7 +36,7 @@ header h1 {
     text-transform: capitalize;
 }
 
-
+/* Divide em 2 colunas: esquerda e direita */
 .colunas-form {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
@@ -52,14 +52,14 @@ header h1 {
     gap: 18px;
 }
 
-
 .campo {
     display: flex;
     flex-direction: column;
-    gap: 6px;s
+    gap: 6px;
 }
 
 label {
+/* Deixa o texto (label) em cima da caixinha */
     font-weight: 600;
     font-size: 0.95rem;
     color: #3d2c47;
@@ -80,7 +80,7 @@ select:focus {
     border-color: #b83280;
 }
 
-
+/* Diminui a caixa de texto da série */
 .input-curto {
     max-width: 180px;
 }
@@ -101,4 +101,181 @@ select:focus {
 
 .btn-gerar:hover {
     background-color: #972668;
+}
+
+
+
+/* interface dos quizes */
+
+
+.quiz-container {
+    display: flex;
+    gap: 24px;
+    max-width: 1040px;
+    width: 92%;
+    margin: 40px auto;
+    align-items: flex-start;
+}
+
+/* Coluna Esquerda: Card da Pergunta */
+.card-questao {
+    flex: 1;
+    background: #e2e2ed;
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    border-radius: 16px;
+    padding: 32px;
+    color: #000000;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.topo-questao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+#badge-topico {
+    background: rgba(168, 85, 247, 0.2);
+    color: #000000;
+    border: 1px solid rgba(168, 85, 247, 0.45);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+#contador {
+    color: #010118;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.card-questao h1 {
+    font-size: 1.4rem;
+    color: #0d0101;
+    margin-bottom: 14px;
+}
+
+#enunciado {
+    font-size: 1.08rem;
+    line-height: 1.6;
+    color: #000000;
+    margin-bottom: 24px;
+}
+
+/* Lista de Alternativas em blocos clicáveis */
+#lista-alternativa {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.alternativa {
+    width: 100%;
+    text-align: left;
+    padding: 15px 18px;
+    border-radius: 12px;
+    background: #2b2b36;
+    border: 1px solid #3f3f4e;
+    color: #f4f4f5;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.alternativa:hover:not(:disabled) {
+    border-color: #6ee7b7;
+    background: rgba(168, 85, 247, 0.16);
+    transform: translateX(4px);
+}
+
+
+.alternativa.correta {
+    background: rgba(110, 231, 183, 0.18);
+    border-color: #6ee7b7;
+    color: #ecfdf5;
+    font-weight: 600;
+}
+
+.alternativa.incorreta {
+    background: rgba(248, 113, 113, 0.18);
+    border-color: #f87171;
+    color: #fef2f2;
+}
+
+/* Caixa de Explicação */
+#caixa-explicacao {
+    margin-top: 22px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: #1a1a22;
+    border-left: 4px solid #a855f7;
+}
+
+#status-resposta {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 1rem;
+    color: #6ee7b7;
+}
+
+#explicacao {
+    color: #d4d4d8;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Coluna Direita: Cartão-Resposta */
+.cartao-resposta {
+    width: 240px;
+    background: #dadae3;
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    border-radius: 16px;
+    padding: 20px;
+    color: #f4f4f5;
+}
+
+#grade-questoes {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.item-cartao {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    background: #2b2b36;
+    border: 1px solid #3f3f4e;
+    color: #e4e4e7;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.item-cartao.atual {
+    border-color: #6ee7b7;
+    box-shadow: 0 0 0 1px #6ee7b7;
+}
+
+.item-cartao.acerto {
+    background: #6ee7b7;
+    color: #18181b;
+    border-color: #6ee7b7;
+}
+
+.item-cartao.erro {
+    background: #f87171;
+    color: #d2d2db;
+    border-color: #f87171;
+}
+
+/* Empilha as colunas automaticamente em telas estreitas */
+@media (max-width: 768px) {
+    .quiz-container {
+        flex-direction: column;
+    }
+
+    .cartao-resposta {
+        width: 100%;
+    }
 }
