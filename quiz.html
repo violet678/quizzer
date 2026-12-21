@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> quiz.titulo  - Quizzer</title>
+    <title>{{ quiz.titulo }} - Quizzer</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
@@ -41,12 +41,64 @@
     </script>
 
     <script>
-        // Pega o JSON que o Flask injetou acima e transforma em objeto JS
-        const quiz = JSON.parse(document.getElementById("dados-quiz").textContent);
-        const questoes = quiz.questoes;
-        let indiceAtual = 0;
+        const quiz = JSON.parse(document.getElementById('dados-quiz').textContent);
+        const questões = quiz.questões;
+        let questãoAtual = 0;
 
-        console.log("Questões carregadas:", questoes);
+
+        //lista com os ids dos 4 botoes e as letras
+        const idsBotoes = ['alternativaA', 'alternativaB', 'alternativaC', 'alternativaD'];
+        const letras = ['A', 'B', 'C', 'D'];
+
+        function carregarQuestão() {
+            const questão = questões[questãoAtual];
+
+            //mostra o topico, contador e enunciado
+            document.getElementById('badge-topico').textContent = questão.tópico;
+            document.getElementById('contador').textContent = `Questão ${questãoAtual + 1} de ${questões.length}`;
+            document.getElementById('enunciado').textContent = questão.enunciado;
+
+            // Preenche as 4 alternativas nos botões
+            for (let i = 0; i < 4; i++) {
+                const botao = document.getElementById(idsBotoes[i]);
+                botao.textContent = `${letras[i]}. ${questão.alternativas[i]}`;
+                botao.classList.remove('correta', 'incorreta'); // Remove classes de cor anterior
+                botao.disabled = false; 
+            }
+            document.getElementById('caixa-explicacao').style.display = 'none';
+        }
+        function verificarResposta(indiceEscolhido) {
+            const questão = questoes[indiceAtual];
+            const acertou = indiceEscolhido === questão.resposta_correta;
+
+
+            //trava os botoes e pinta o certo de verde e o errado de vermelho
+            for (let i = 0; i < 4; i++) {
+                const botao = document.getElementById(idsBotoes[i]);
+                botao.disabled = true;
+
+                if (i === questão.resposta_correta) {
+                    botao.classList.add('correta');
+                } else if (i === indiceEscolhido) {
+                    botao.classList.add('incorreta');
+                }
+            }
+            //mostra a explicação
+            document.getElementById("status-resposta").textContent = acertou 
+            ? "Correto!" 
+            : "Incorreta! A resposta correta é: " + letras[questão.resposta_correta];
+            document.getElementById("explicacao").textContent = questão.explicacao;
+            document.getElementById('caixa-explicacao').style.display = 'block';
+        }
+
+        if (questões.length > 0) {
+            carregarQuestão();
+        } else {
+            document.getElementById('enunciado').textContent = 'Nenhuma questão disponível.';
+        }
+
+        
+
     </script>
 </body>
 </html>
