@@ -41,62 +41,58 @@
     </script>
 
     <script>
-        const quiz = JSON.parse(document.getElementById('dados-quiz').textContent);
-        const questões = quiz.questões;
-        let questãoAtual = 0;
+       const quiz = JSON.parse(document.getElementById('dados-quiz').textContent);
+        const questoes = quiz.questoes;
+        let questaoAtual = 0;
 
-
-        //lista com os ids dos 4 botoes e as letras
         const idsBotoes = ['alternativaA', 'alternativaB', 'alternativaC', 'alternativaD'];
         const letras = ['A', 'B', 'C', 'D'];
 
-        function carregarQuestão() {
-            const questão = questões[questãoAtual];
+        function carregarQuestao() {
+            const questao = questoes[questaoAtual];
 
-            //mostra o topico, contador e enunciado
-            document.getElementById('badge-topico').textContent = questão.tópico;
-            document.getElementById('contador').textContent = `Questão ${questãoAtual + 1} de ${questões.length}`;
-            document.getElementById('enunciado').textContent = questão.enunciado;
+            document.getElementById('badge-topico').textContent = questao.topico;
+            document.getElementById('contador').textContent = `Questão ${questaoAtual + 1} de ${questoes.length}`;
+            document.getElementById('enunciado').textContent = questao.enunciado;
 
-            // Preenche as 4 alternativas nos botões
             for (let i = 0; i < 4; i++) {
                 const botao = document.getElementById(idsBotoes[i]);
-                botao.textContent = `${letras[i]}. ${questão.alternativas[i]}`;
-                botao.classList.remove('correta', 'incorreta'); // Remove classes de cor anterior
-                botao.disabled = false; 
+                botao.textContent = `${letras[i]}. ${questao.alternativas[i]}`;
+                botao.classList.remove('correta', 'incorreta');
+                botao.disabled = false;
             }
             document.getElementById('caixa-explicacao').style.display = 'none';
         }
+
         function verificarResposta(indiceEscolhido) {
-            const questão = questoes[indiceAtual];
-            const acertou = indiceEscolhido === questão.resposta_correta;
+            const questao = questoes[questaoAtual];
+            const acertou = indiceEscolhido === questao.indice_correta;
 
-
-            //trava os botoes e pinta o certo de verde e o errado de vermelho
             for (let i = 0; i < 4; i++) {
                 const botao = document.getElementById(idsBotoes[i]);
                 botao.disabled = true;
 
-                if (i === questão.resposta_correta) {
+                if (i === questao.indices_correta) {
                     botao.classList.add('correta');
                 } else if (i === indiceEscolhido) {
                     botao.classList.add('incorreta');
                 }
             }
-            //mostra a explicação
-            document.getElementById("status-resposta").textContent = acertou 
-            ? "Correto!" 
-            : "Incorreta! A resposta correta é: " + letras[questão.resposta_correta];
-            document.getElementById("explicacao").textContent = questão.explicacao;
+
+            document.getElementById('status-resposta').textContent = acertou
+                ? 'Correto!'
+                : 'Incorreta! A resposta correta é: ' + letras[questao.indice_correta];
+            document.getElementById('explicacao').textContent = questao.explicacao;
             document.getElementById('caixa-explicacao').style.display = 'block';
         }
 
-        if (questões.length > 0) {
-            carregarQuestão();
+        if (quiz.erro) {
+            document.getElementById('enunciado').textContent = quiz.erro;
+        } else if (questoes && questoes.length > 0) {
+            carregarQuestao();
         } else {
             document.getElementById('enunciado').textContent = 'Nenhuma questão disponível.';
         }
-
         
 
     </script>
