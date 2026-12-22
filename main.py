@@ -11,12 +11,8 @@ load_dotenv()
 
 app = Flask(__name__)
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
-MODELOS = ["gemini-3.5-flash-lite", 
-           "gemini-2.5-flash", 
-           "gemini-3.5-turbo", 
-           "gemini-2.5-turbo", 
-           "gemini-2.0-flash", 
-           "gemini-2.0-flash-lite"]
+MODELOS = ["gemini-3.5-flash-lite",
+           "gemini-3.8-flash"]
 
 
 class Questao(BaseModel):
@@ -57,6 +53,8 @@ def gerar_questoes_gemini(
     """
 
     for modelo in MODELOS:
+        print(f"tentando gerar quiz com o modelo: {modelo}")
+        
         try:
             resposta = client.models.generate_content(
                 model=modelo,
@@ -69,7 +67,8 @@ def gerar_questoes_gemini(
                 ),
             )
             return json.loads(resposta.text or "{}")
-        except APIError:
+        except APIError as e:
+            print(f"Erro real: {e}")
             continue
 
     return {
@@ -93,7 +92,7 @@ def gerar_quiz():
     quiz = gerar_questoes_gemini(
         serie, materia, assunto, conhecimento, num_perguntas
     )
-    return quiz
+    return render_template("quiz.html", quiz=quiz)
 
 
 if __name__ == "__main__":
