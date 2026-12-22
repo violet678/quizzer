@@ -282,7 +282,7 @@ select:focus {
     padding: 10px 16px;
     border: none;
     border-radius: 8px;
-    background-color: #6ee7b7;
+    background-color: #7f3082;
     color: #f4f4f5;
     font-weight: 600;
     cursor: pointer;
@@ -292,7 +292,7 @@ select:focus {
 
 /*altera a opacidade do botão quando o mouse passa por cima*/
 .navegacao-questao button:hover {
-    background-color: #34d399; 
+    background-color: #5b1878; 
 }
 
 .navegacao-questao button:disabled {
