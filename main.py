@@ -11,7 +11,7 @@ load_dotenv()
 
 app = Flask(__name__)
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
-MODELOS = ["gemini-3.5-flash-lite",
+MODELOS = ["gemini-3.5-turbo",
            "gemini-3.8-flash"]
 
 
