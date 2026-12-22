@@ -269,6 +269,45 @@ select:focus {
     border-color: #f87171;
 }
 
+
+.navegacao-questao { 
+    display: flex;
+    color: #f4f4f5;
+    justify-content: space-between;
+    margin-top: 20px;
+
+}
+
+.navegacao-questao button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #6ee7b7;
+    color: #f4f4f5;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+
+/*altera a opacidade do botão quando o mouse passa por cima*/
+.navegacao-questao button:hover {
+    background-color: #34d399; 
+}
+
+.navegacao-questao button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+
+
+
+
+
+
+
 /* Empilha as colunas automaticamente em telas estreitas */
 @media (max-width: 768px) {
     .quiz-container {
