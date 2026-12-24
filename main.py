@@ -1,165 +1,194 @@
-<!DOCTYPE html>
-<html lang="PT-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ quiz.titulo }} - Quizzer</title>
-    <link rel="stylesheet" href="/static/style.css">
-</head>
-<body>
-    <div class="quiz-container">
-        <main class="card-questao">
-            <div class="topo-questao">
-                <span id="badge-topico">Tópico</span>
-                <span id="contador">Questão 1 de {{ quiz.questoes | length }}</span>
-            </div>
+import json
+import os
+from dotenv import load_dotenv
+from flask import Flask, render_template, request
+from google import genai
+from google.genai import types
+from google.genai.errors import APIError
+from pydantic import BaseModel
 
-            <h1>{{ quiz.titulo }}</h1>
-            <p id="enunciado">Carregando pergunta...</p>
+load_dotenv()
 
-            <div id="lista-alternativa">
-                <button class="alternativa" id="alternativaA" onclick="verificarResposta(0)">alternativa A</button>
-                <button class="alternativa" id="alternativaB" onclick="verificarResposta(1)">alternativa B</button>
-                <button class="alternativa" id="alternativaC" onclick="verificarResposta(2)">alternativa C</button>
-                <button class="alternativa" id="alternativaD" onclick="verificarResposta(3)">alternativa D</button>
-            </div>
+app = Flask(__name__)
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
-            <div id="caixa-explicacao" style="display: none;">
-                <strong id="status-resposta"></strong>
-                <p id="explicacao"></p>
-            </div>
+MODELOS = ["gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash"
+    ]
+
+ARQUIVO_QUESTOES = "histórico.json"
+
+class Questao(BaseModel):
+    enunciado: str
+    alternativas: list[str]
+    indice_correta: int
+    topico: str
+    explicacao: str
 
 
-            <div class="navegacao-questao">
-                
-                <button id="proxima-questao" onclick="proximaQuestao()">Próxima Questão</button>
-                <button id="questao-anterior" onclick="questaoAnterior()">Questão Anterior</button>
-            </div>
+class QuizGerado(BaseModel):
+    titulo: str
+    questoes: list[Questao]
 
-        </main>
+def salvar_historico(registro: dict):
+    historico = []
+    if os.path.exists(ARQUIVO_QUESTOES):
+        with open(ARQUIVO_QUESTOES, "r", encoding="utf-8") as f:
+            historico = json.load(f)
 
-        <div class="cartao-resposta">
-            <div id="grade-questoes"></div>
-        </div>
-    </div>
+    historico.append(registro)
 
-    <form id="form-resultado" action="/congratulations" method="POST", display="none">
-       <input type="hidden" 
-       name="dados_quiz" 
-       id="input-dados-resultado">
-    </form>
+    with open(ARQUIVO_QUESTOES, "w", encoding="utf-8") as f:
+        json.dump(historico, f, ensure_ascii=False, indent=2)
 
-    <!-- AQUI: Logo antes de fechar o </body> -->
-    <script id="dados-quiz" type="application/json">
-        {{ quiz | tojson }}
-    </script>
 
-    <script>
-       const quiz = JSON.parse(document.getElementById('dados-quiz').textContent);
-        const questoes = quiz.questoes;
-        let questaoAtual = 0;
-        let respostasUsuario = new Array(questoes.length).fill(null);
 
-        const idsBotoes = ['alternativaA', 'alternativaB', 'alternativaC', 'alternativaD'];
-        const letras = ['A', 'B', 'C', 'D'];
+def gerar_feedback_gemini(quiz_titulo: str, acertos: int, total_questoes: int, erros: list) -> str:
+    if erros:
+        lista_erros = "\n".join([f"- {erro}" for erro in erros])
+        [f"-({e['topico']}) {e['enunciado']}" for e in erros]
+        bloco_erros = f"\n\nQuestões que você errou:\n{lista_erros}"
+    else:
+        bloco_erros = "\n\nParabéns! Você acertou todas as questões!"
 
-        function carregarQuestao() {
-            const questao = questoes[questaoAtual];
-            document.getElementById('enunciado').textContent = questao.enunciado;
-            document.getElementById('badge-topico').textContent = questao.topico;
-            document.getElementById('contador').textContent = `Questão ${questaoAtual + 1} de ${questoes.length}`;
 
-            for (let i = 0; i < 4; i++) {
-                const botao = document.getElementById(idsBotoes[i]);
-                botao.textContent = questao.alternativas[i];
-                botao.disabled = false;
-                botao.classList.remove('correta', 'incorreta');
-            }
 
-            document.getElementById('caixa-explicacao').style.display = 'none';
+    prompt = f"""
+    Crie um feedback motivacional em português do Brasil para um quiz educativo.
+    - Título do Quiz: {quiz_titulo}
+    - Número de Acertos: {acertos}
+    - Total de Questões: {total_questoes}
 
-            // Agora roda toda vez que troca de questão
-            document.getElementById('questao-anterior').disabled = questaoAtual === 0;
-            const btnProxima = document.getElementById('proxima-questao');
-            btnProxima.textContent = questaoAtual < questoes.length - 1
-                ? 'Próxima Questão'
-                : 'Finalizar Quiz';
-        }
+    O feedback deve ser encorajador, positivo e motivador, destacando o esforço do usuário e incentivando-o a continuar aprendendo.
+    """
 
-        function verificarResposta(indiceEscolhido) {
-            const questao = questoes[questaoAtual];
-            const acertou = indiceEscolhido === questao.indice_correta;
+    for modelo in MODELOS:
+        print(f"tentando gerar feedback com o modelo: {modelo}")
+        
+        try:
+            resposta = client.models.generate_content(
+                model=modelo,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="text/plain",
+                    temperature=0.7,
+                    thinking_config=types.ThinkingConfig(thinking_budget=0),
+                ),
+            )
+            return resposta.text or ""
+        except APIError as e:
+            print(f"Erro real: {e}")
+            continue
 
-            respostasUsuario[questaoAtual] = indiceEscolhido;
+    return "Servidores em desenvolvimento no momento. Tente novamente em instantes."
 
-            for (let i = 0; i < 4; i++) {
-                const botao = document.getElementById(idsBotoes[i]);
-                botao.disabled = true;
 
-                if (i === questao.indice_correta) {
-                    botao.classList.add('correta');
-                } else if (i === indiceEscolhido) {
-                    botao.classList.add('incorreta');
-                }
-            }
 
-            document.getElementById('status-resposta').textContent = acertou
-                ? 'Correto!'
-                : 'Incorreta! A resposta correta é: ' + letras[questao.indice_correta];
-            document.getElementById('explicacao').textContent = questao.explicacao;
-            document.getElementById('caixa-explicacao').style.display = 'block';
-        }
+def gerar_questoes_gemini(
+    serie: str,
+    materia: str,
+    assunto: str,
+    conhecimento: str,
+    num_perguntas: int,
+) -> dict:
+    prompt = f"""
+    Crie um quiz educativo em português do Brasil com {num_perguntas} questões
+    de múltipla escolha (4 alternativas cada, sem letras A/B/C/D no texto).
+    - Série/Nível: {serie}
+    - Matéria: {materia}
+    - Assunto: {assunto}
+    - Nível de dificuldade: {conhecimento}
 
-        function proximaQuestao() {
-            if (questaoAtual < questoes.length - 1) {
-                questaoAtual++;
-                carregarQuestao();
-            } else {
-                finalizarQuiz();
-            }
-        }
+    Para cada questão, informe:
+    - enunciado: a pergunta clara e bem formulada
+    - alternativas: lista com exatamente 4 opções
+    - indice_correta: número de 0 a 3 indicando qual alternativa é a certa
+    - topico: o subtema específico daquela questão
+    - explicacao: explicação curta e direta (máximo 2 frases) do porquê a
+      resposta está certa
+    """
 
-        function questaoAnterior() {
-            if (questaoAtual > 0) {
-                questaoAtual--;
-                carregarQuestao();
-            }
-        }
+    for modelo in MODELOS:
+        print(f"tentando gerar quiz com o modelo: {modelo}")
+        
+        try:
+            resposta = client.models.generate_content(
+                model=modelo,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    response_schema=QuizGerado,
+                    temperature=0.7,
+                    thinking_config=types.ThinkingConfig(thinking_budget=0),
+                ),
+            )
+            return json.loads(resposta.text or "{}")
+        except APIError as e:
+            print(f"Erro real: {e}")
+            continue
 
-        function finalizarQuiz() {
-            let acertos = 0;
-            const erros = [];
+    return {
+        "erro": "Servidores em desenvolvimento no momento. Tente novamente em instantes."
+    }
 
-            questoes.forEach((q, i) => {
-                if (respostasUsuario[i] === q.indice_correta) {
-                    acertos.push = 0;
-                } else {
-                    erros.push({
-                        topico: q.topico,
-                        enunciado: q.enunciado
-                    });
-                }
-            });
 
-            const payload = {
-                titulo: quiz.titulo,
-                total: questoes.length,
-                acertos: acertos,
-                erros: erros
-            };
+@app.route("/")
+def inicio():
+    return render_template("menu.html")
 
-            document.getElementById('input-dados-resultado').value = JSON.stringify(payload);
-            document.getElementById('form-resultado').submit();
-        }
 
-        if (quiz.erro) {
-            document.getElementById('enunciado').textContent = quiz.erro;
-        } else if (questoes && questoes.length > 0) {
-            carregarQuestao();
-        } else {
-            document.getElementById('enunciado').textContent = 'Nenhuma questão disponível.';
-        }
+@app.route("/gerar_quiz", methods=["POST"])
+def gerar_quiz():
+    serie = request.form.get("serie", "")
+    materia = request.form.get("materia", "")
+    assunto = request.form.get("assunto", "")
+    conhecimento = request.form.get("conhecimento", "iniciante")
+    num_perguntas = int(request.form.get("num_perguntas", 5))
 
-    </script>
-</body>
-</html>
+    quiz = gerar_questoes_gemini(
+        serie, materia, assunto, conhecimento, num_perguntas
+    )
+    salvar_historico(quiz)
+    return render_template("quiz.html", quiz=quiz)
+
+@app.route("/congratulations", methods=["POST"])
+def congratulations():
+
+    dados = json.loads(request.form.get("dados_resultado", "{}"))
+
+    print("2 -  DADOS JSON:", dados)
+
+    dados = json.loads(request.form.get("dados_quiz", "{}"))
+    titulo = dados.get("titulo", "Quiz")
+    acertos = int(dados.get("acertos", 0))
+    total = int(dados.get("total", 0))
+    erros = dados.get("erros", [])
+
+
+    registro = {
+        "data": ("%Y-%m-%d %H:%M"),
+        "titulo": titulo, 
+        "acertos": acertos, 
+        "total": total,
+        "percentual": round((acertos / total) * 100, 1) if total > 0 else 0,
+    }
+    salvar_historico(registro)
+
+    feedback = gerar_feedback_gemini(titulo, acertos, total, erros)
+
+
+    return render_template(
+        "congratulations.html",
+        registro=registro,
+        feedback=feedback,
+        erros=erros,
+    )
+ 
+
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
