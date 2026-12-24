@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Parabéns!</title>
+</head>
+<body>
+    <main class="card-congratulations">
+        <h1>Parabéns!</h1>
+        <p>Você concluiu o quiz <strong>{{ registro.titulo }}</strong> com sucesso.</p>
+
+        <!-- Pontuação, acertos e erros -->
+        <p>
+            Sua pontuação final é: <strong>{{ registro.acertos }}</strong> de {{ registro.total }}
+            ({{ registro.percentual }}%)
+        </p>
+        <p>Erros: <strong>{{ registro.total - registro.acertos }}</strong></p>
+
+        <!-- Feedback personalizado do Gemini -->
+        <div class="feedback-ia">
+            <h2>Feedback para revisão</h2>
+            <p>{{ feedback }}</p>
+        </div>
+
+        <!-- Lista de questões erradas -->
+        {% if erros %}
+            <div class="lista-erros">
+                <h2>Questões para revisar</h2>
+                <ul>
+                    {% for erro in erros %}
+                        <li>
+                            <strong>[{{ erro.topico }}]</strong> {{ erro.enunciado }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% else %}
+            <p>Você acertou todas as questões, nenhum erro para revisar!</p>
+        {% endif %}
+
+        <div class="opçoes">
+            <button id="btn-voltar" onclick="location.href='/menu'">Voltar ao Menu</button>
+            <button id="btn-refazer" onclick="location.href='/quiz/{{ quiz_id }}'">Refazer Quiz</button>
+            <button id="btn-novo" onclick="location.href='/novo_quiz'">Criar Novo Quiz</button>
+            <button id="btn-inicio" onclick="location.href='/menu'">Ir para a página inicial</button>
+        </div>
+    </main>
+</body>
+</html>
