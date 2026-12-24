@@ -279,6 +279,7 @@ select:focus {
 }
 
 .navegacao-questao button {
+    flex-direction: row reverse;
     padding: 10px 16px;
     border: none;
     border-radius: 8px;
@@ -301,9 +302,185 @@ select:focus {
 }
 
 
+/*tela de parabenização*/
+.card-congratulations {
+    max-width: 750px;
+    margin: 50px auto;
+    padding: 40px;
+
+    background-color: #908a9b;
+    color: #f4f1ff;
+
+    border: 1px solid #393954;
+    border-radius: 20px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
 
 
+/* Título principal */
 
+.card-congratulations h1 {
+    text-align: center;
+    font-size: 42px;
+    color: #d8b4fe;
+    margin-bottom: 25px;
+}
+
+
+/* Textos e pontuação */
+
+.card-congratulations > p {
+    text-align: center;
+    line-height: 1.7;
+    color: #e4ddf7;
+}
+
+.card-congratulations > p strong {
+    color: #c4a7ff;
+}
+
+
+/* Caixa de feedback da IA */
+
+.feedback-ia {
+    margin-top: 30px;
+    padding: 25px;
+
+    background-color: #1e1d31;
+
+    border: 1px solid #403653;
+    border-left: 4px solid #b18cff;
+    border-radius: 12px;
+
+    line-height: 1.8;
+}
+
+.feedback-ia h2 {
+    color: #d8b4fe;
+    font-size: 22px;
+    margin-top: 0;
+}
+
+.feedback-ia p {
+    color: #e4ddf7;
+    white-space: pre-line;
+}
+
+
+/* Questões erradas */
+
+.lista-erros {
+    margin-top: 30px;
+}
+
+.lista-erros h2 {
+    color: #f0c5e2;
+    font-size: 22px;
+}
+
+.lista-erros ul {
+    list-style: none;
+    padding: 0;
+}
+
+.lista-erros li {
+    background-color: #302538;
+
+    padding: 15px;
+    margin-bottom: 12px;
+
+    border-left: 3px solid #e598b9;
+    border-radius: 8px;
+
+    line-height: 1.6;
+}
+
+.lista-erros li strong {
+    color: #f3a6cb;
+}
+
+
+/* Organização dos botões */
+
+.opçoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: 12px;
+    margin-top: 35px;
+}
+
+
+/* Estilo geral dos botões */
+
+.opçoes button {
+    padding: 12px 22px;
+
+    background-color: #343047;
+    color: #f4f1ff;
+
+    border: 1px solid #49415f;
+    border-radius: 10px;
+
+    font-size: 15px;
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+
+/* Animação ao passar o mouse */
+
+.opçoes button:hover {
+    background-color: #4a3b65;
+    border-color: #b18cff;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 5px 15px
+        rgba(177, 140, 255, 0.25);
+}
+
+
+/* Animação ao clicar */
+
+.opçoes button:active {
+    transform: scale(0.96);
+}
+
+
+/* Destaque para criar novo quiz */
+
+#btn-novo {
+    background-color: #a77bfa;
+    color: white;
+    border: none;
+    font-weight: bold;
+}
+
+#btn-novo:hover {
+    background-color: #bd9bff;
+
+    box-shadow: 0 5px 20px
+        rgba(177, 140, 255, 0.45);
+}
+
+
+/* Botão de início mais discreto */
+
+#btn-inicio {
+    background-color: transparent;
+    border-color: transparent;
+    color: #a9a0bd;
+}
+
+#btn-inicio:hover {
+    color: #d8b4fe;
+    background-color: transparent;
+    box-shadow: none;
+}
 
 
 
