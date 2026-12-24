@@ -31,6 +31,7 @@
 
 
             <div class="navegacao-questao">
+                
                 <button id="proxima-questao" onclick="proximaQuestao()">Próxima Questão</button>
                 <button id="questao-anterior" onclick="questaoAnterior()">Questão Anterior</button>
             </div>
@@ -42,6 +43,12 @@
         </div>
     </div>
 
+    <form id="form-resultado" action="/congratulations" method="POST", display="none">
+       <input type="hidden" 
+       name="dados_quiz" 
+       id="input-dados-resultado">
+    </form>
+
     <!-- AQUI: Logo antes de fechar o </body> -->
     <script id="dados-quiz" type="application/json">
         {{ quiz | tojson }}
@@ -51,35 +58,45 @@
        const quiz = JSON.parse(document.getElementById('dados-quiz').textContent);
         const questoes = quiz.questoes;
         let questaoAtual = 0;
+        let respostasUsuario = new Array(questoes.length).fill(null);
 
         const idsBotoes = ['alternativaA', 'alternativaB', 'alternativaC', 'alternativaD'];
         const letras = ['A', 'B', 'C', 'D'];
 
         function carregarQuestao() {
             const questao = questoes[questaoAtual];
-
+            document.getElementById('enunciado').textContent = questao.enunciado;
             document.getElementById('badge-topico').textContent = questao.topico;
             document.getElementById('contador').textContent = `Questão ${questaoAtual + 1} de ${questoes.length}`;
-            document.getElementById('enunciado').textContent = questao.enunciado;
 
             for (let i = 0; i < 4; i++) {
                 const botao = document.getElementById(idsBotoes[i]);
-                botao.textContent = `${letras[i]}. ${questao.alternativas[i]}`;
-                botao.classList.remove('correta', 'incorreta');
+                botao.textContent = questao.alternativas[i];
                 botao.disabled = false;
+                botao.classList.remove('correta', 'incorreta');
             }
+
             document.getElementById('caixa-explicacao').style.display = 'none';
+
+            // Agora roda toda vez que troca de questão
+            document.getElementById('questao-anterior').disabled = questaoAtual === 0;
+            const btnProxima = document.getElementById('proxima-questao');
+            btnProxima.textContent = questaoAtual < questoes.length - 1
+                ? 'Próxima Questão'
+                : 'Finalizar Quiz';
         }
 
         function verificarResposta(indiceEscolhido) {
             const questao = questoes[questaoAtual];
             const acertou = indiceEscolhido === questao.indice_correta;
 
+            respostasUsuario[questaoAtual] = indiceEscolhido;
+
             for (let i = 0; i < 4; i++) {
                 const botao = document.getElementById(idsBotoes[i]);
                 botao.disabled = true;
 
-                if (i === questao.indices_correta) {
+                if (i === questao.indice_correta) {
                     botao.classList.add('correta');
                 } else if (i === indiceEscolhido) {
                     botao.classList.add('incorreta');
@@ -93,6 +110,48 @@
             document.getElementById('caixa-explicacao').style.display = 'block';
         }
 
+        function proximaQuestao() {
+            if (questaoAtual < questoes.length - 1) {
+                questaoAtual++;
+                carregarQuestao();
+            } else {
+                finalizarQuiz();
+            }
+        }
+
+        function questaoAnterior() {
+            if (questaoAtual > 0) {
+                questaoAtual--;
+                carregarQuestao();
+            }
+        }
+
+        function finalizarQuiz() {
+            let acertos = 0;
+            const erros = [];
+
+            questoes.forEach((q, i) => {
+                if (respostasUsuario[i] === q.indice_correta) {
+                    acertos.push = 0;
+                } else {
+                    erros.push({
+                        topico: q.topico,
+                        enunciado: q.enunciado
+                    });
+                }
+            });
+
+            const payload = {
+                titulo: quiz.titulo,
+                total: questoes.length,
+                acertos: acertos,
+                erros: erros
+            };
+
+            document.getElementById('input-dados-resultado').value = JSON.stringify(payload);
+            document.getElementById('form-resultado').submit();
+        }
+
         if (quiz.erro) {
             document.getElementById('enunciado').textContent = quiz.erro;
         } else if (questoes && questoes.length > 0) {
@@ -100,7 +159,6 @@
         } else {
             document.getElementById('enunciado').textContent = 'Nenhuma questão disponível.';
         }
-        
 
     </script>
 </body>
