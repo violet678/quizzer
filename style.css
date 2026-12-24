@@ -309,7 +309,7 @@ select:focus {
     padding: 40px;
 
     background-color: #908a9b;
-    color: #f4f1ff;
+    color: #211c29;
 
     border: 1px solid #393954;
     border-radius: 20px;
@@ -333,7 +333,7 @@ select:focus {
 .card-congratulations > p {
     text-align: center;
     line-height: 1.7;
-    color: #e4ddf7;
+    color:  #292333;
 }
 
 .card-congratulations > p strong {
