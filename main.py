@@ -1,13 +1,16 @@
 import json
 import os
 from dotenv import load_dotenv
-from flask import Flask, render_template, request
+from flask import Flask, flash, redirect, url_for, render_template, request
 from google import genai
-from google.genai import types
-from google.genai.errors import APIError
-from pydantic import BaseModel
+from google.genai import types 
+from google.genai.errors import APIError 
+from pydantic import BaseMode
+from werkzeug.utils import secure_filename, BaseModel 
 
 load_dotenv()
+UPLOAD_FOLDER = '/quizzer/static'
+
 
 app = Flask(__name__)
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
@@ -20,6 +23,9 @@ MODELOS = ["gemini-3.5-flash-lite",
     ]
 
 ARQUIVO_QUESTOES = "histórico.json"
+
+ALLOWED_EXTENSIONS = {'pdf', 'txt'}
+
 
 class Questao(BaseModel):
     enunciado: str
@@ -146,7 +152,30 @@ def config_quiz():
     return render_template("menu.html")
 
 
-@app.route("/biblioteca")
+
+def allowed_file(filename):
+    return '.' in filename and \
+           filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
+@app.route("/biblioteca", methods=['GET', 'POST'])
+def upload_file():
+    if request.method == 'POST':
+      if 'file' not in request.files:
+          flash('sem arquivos na biblioteca')
+          return(request.url)
+      file = request.files['file']
+     
+      if file.filename == '' :
+          flash('voloque um nome em seu arquivo')          
+          return (request.url)
+      
+      if file and allowed_file(file.filename):
+          filename = secure_filename(file.filename)
+          file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
+          return redirect(url_for('download_file', name=filename))
+
+
+
 
 
 
@@ -209,3 +238,4 @@ def congratulations():
 
 if __name__ == "__main__":
     app.run(debug=True)
+    app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
