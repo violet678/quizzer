@@ -137,7 +137,20 @@ def gerar_questoes_gemini(
 
 @app.route("/")
 def inicio():
+    return render_template("home.html")
+
+
+
+@app.route("/menu")
+def config_quiz():
     return render_template("menu.html")
+
+
+@app.route("/biblioteca")
+
+
+
+
 
 
 @app.route("/gerar_quiz", methods=["POST"])
@@ -156,6 +169,7 @@ def gerar_quiz():
 
 @app.route("/congratulations", methods=["POST"])
 def congratulations():
+    print("1 - FORM CRU:", dict(request.form))
 
     dados = json.loads(request.form.get("dados_resultado", "{}"))
 
@@ -167,6 +181,7 @@ def congratulations():
     total = int(dados.get("total", 0))
     erros = dados.get("erros", [])
 
+    print("3 - DADOS EXTRAÍDOS:", titulo, acertos, total, erros)
 
     registro = {
         "data": ("%Y-%m-%d %H:%M"),
@@ -179,6 +194,8 @@ def congratulations():
 
     feedback = gerar_feedback_gemini(titulo, acertos, total, erros)
 
+
+    print("4 - REGISTRO PRO HTML:",registro )
 
     return render_template(
         "congratulations.html",
