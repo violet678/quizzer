@@ -1,0 +1,75 @@
+[
+  {
+    "titulo": "Quiz sobre o Kuomintang (KMT)",
+    "questoes": [
+      {
+        "enunciado": "Qual foi o principal objetivo do Kuomintang ao ser fundado por Sun Yat-sen?",
+        "alternativas": [
+          "Estabelecer uma monarquia absoluta na China",
+          "Promover a modernização, o nacionalismo e a democracia na China",
+          "Apoiar o domínio colonial europeu no território chinês",
+          "Implementar um sistema econômico baseado no feudalismo"
+        ],
+        "indice_correta": 1,
+        "topico": "Fundação do Kuomintang",
+        "explicacao": "O KMT foi criado para derrubar a Dinastia Qing e transformar a China em uma república moderna baseada nos Três Princípios do Povo."
+      },
+      {
+        "enunciado": "Quem assumiu a liderança do Kuomintang após a morte de Sun Yat-sen em 1925?",
+        "alternativas": [
+          "Mao Tsé-Tung",
+          "Pu Yi",
+          "Chiang Kai-shek",
+          "Deng Xiaoping"
+        ],
+        "indice_correta": 2,
+        "topico": "Liderança do KMT",
+        "explicacao": "Chiang Kai-shek tornou-se o líder militar e político do Kuomintang, comandando o Exército Revolucionário Nacional."
+      },
+      {
+        "enunciado": "Como ficou conhecido o conflito prolongado entre o Kuomintang e o Partido Comunista Chinês?",
+        "alternativas": [
+          "Guerra Civil Chinesa",
+          "Guerra do Ópio",
+          "Revolta dos Boxers",
+          "Revolução Cultural"
+        ],
+        "indice_correta": 0,
+        "topico": "Conflitos Internos",
+        "explicacao": "A Guerra Civil Chinesa foi o embate pelo controle da nação entre os nacionalistas do KMT e os comunistas liderados por Mao Tsé-Tung."
+      },
+      {
+        "enunciado": "O que aconteceu com o governo do Kuomintang após sua derrota na Guerra Civil em 1949?",
+        "alternativas": [
+          "O partido foi extinto imediatamente",
+          "O governo se rendeu totalmente aos japoneses",
+          "O governo se retirou para a ilha de Taiwan",
+          "O partido fundiu-se com o Partido Comunista"
+        ],
+        "indice_correta": 2,
+        "topico": "Consequências da Guerra Civil",
+        "explicacao": "Após a vitória comunista no continente, as forças do KMT lideradas por Chiang Kai-shek fugiram para Taiwan, onde estabeleceram um governo separado."
+      },
+      {
+        "enunciado": "Qual era o nome dos Três Princípios do Povo, base ideológica do Kuomintang?",
+        "alternativas": [
+          "Monarquia, Religião e Tradição",
+          "Nacionalismo, Democracia e Bem-estar Social",
+          "Comunismo, Coletivismo e Ateísmo",
+          "Imperialismo, Militarismo e Capitalismo"
+        ],
+        "indice_correta": 1,
+        "topico": "Ideologia do KMT",
+        "explicacao": "Os Três Princípios do Povo foram a base política de Sun Yat-sen para unificar e modernizar a China republicana."
+      }
+    ],
+    "id": "7f68aa53"
+  },
+  {
+    "data": "%Y-%m-%d %H:%M",
+    "titulo": "Quiz sobre o Kuomintang (KMT)",
+    "acertos": 2,
+    "total": 5,
+    "percentual": 40.0
+  }
+]
