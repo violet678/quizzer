@@ -1,5 +1,6 @@
 import json
 import os
+import uuid
 from dotenv import load_dotenv
 from flask import Flask, flash, redirect, url_for, render_template, request
 from google import genai
@@ -104,6 +105,7 @@ def gerar_questoes_gemini(
     conhecimento: str,
     num_perguntas: int,
 ) -> dict:
+      
     prompt = f"""
     Crie um quiz educativo em português do Brasil com {num_perguntas} questões
     de múltipla escolha (4 alternativas cada, sem letras A/B/C/D no texto).
@@ -197,8 +199,37 @@ def gerar_quiz():
     quiz = gerar_questoes_gemini(
         serie, materia, assunto, conhecimento, num_perguntas
     )
+    
+    quiz["id"] = str(uuid.uuid4())[:8]  # <-- adicione só essa linha aqui
     salvar_historico(quiz)
     return render_template("quiz.html", quiz=quiz)
+
+
+
+@app.route("/quiz/<quiz_id>")
+def refazer_quiz(quiz_id):
+    if not os.path.exists(ARQUIVO_QUESTOES):
+        return render_template ("erro.html", mensagem="Histórico de quizzes não encontrado."), 404
+
+    with open(ARQUIVO_QUESTOES, "r", encoding="utf-8") as f:
+        historico = json.load(f)
+
+    for item in historico:
+        if item.get("id") == quiz_id and "questoes" in item:
+            return render_template("quiz.html", quiz=item)
+
+        return render_template("erro.html", mensagem="Esse quiz não foi encontrado ou não existe mais."), 404
+
+
+
+
+
+
+
+
+
+
+ 
 
 @app.route("/congratulations", methods=["POST"])
 def congratulations():
@@ -209,6 +240,7 @@ def congratulations():
     print("2 -  DADOS JSON:", dados)
 
     dados = json.loads(request.form.get("dados_quiz", "{}"))
+    quiz_id = dados.get("quiz_id", "")
     titulo = dados.get("titulo", "Quiz")
     acertos = int(dados.get("acertos", 0))
     total = int(dados.get("total", 0))
@@ -228,13 +260,13 @@ def congratulations():
     feedback = gerar_feedback_gemini(titulo, acertos, total, erros)
 
 
-    print("4 - REGISTRO PRO HTML:",registro )
 
-    return render_template(
+    return render_template (
         "congratulations.html",
         registro=registro,
         feedback=feedback,
         erros=erros,
+        quiz_id= quiz_id,
     )
  
 
