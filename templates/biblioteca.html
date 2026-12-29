@@ -6,18 +6,40 @@
     <link rel="stylesheet" href="/static/style.css">
     <title>Biblioteca</title>
 </head>
-<body>
+<body class = "biblioteca-page">
+
     <h1>esta é sua biblioteca!</h1>
-    <ul>
+    <div class="grade-arquivos">
+        <form method = "POST"
+            enctype="multipart/form-data"
+            class="from-upload">
+
+            <label for="arquivo" class="card-upload">
+                <span class="upload-icone">+</span>
+                <strong>Adicionar PDF</strong>
+                <small>escolher arquivo</small>
+            </label>
+        
+            <input type="file"
+                   id="arquivo"
+                   name="file"
+                   accept=".pdf, .txt"
+                   required>
+            
+            <button type = "submit" class="enviar-pdf">
+                Enviar arquivo
+            </button>
+
+        </form>
         {%for arquivo in arquivos%}
-        <li>{{ arquivo }}</li>
+        <article class="card-arquivo">
+            <strong>{{ arquivo }}</strong>
+            <small>Documentoss</small>
+        </article>
         {% else %}
-        <li>nenhum arquivo na biblioteca ainda</li>
+            <p>nenhum arquivo na biblioteca</p>
         {% endfor %}
-
-    </ul>
-
-    <button>upload de arquivos</button>
+    </div>
     
 </body>
 </html>
