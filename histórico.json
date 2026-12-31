@@ -71,5 +71,78 @@
     "acertos": 2,
     "total": 5,
     "percentual": 40.0
+  },
+  {
+    "titulo": "Quiz de História: Introdução à Guerra Fria",
+    "questoes": [
+      {
+        "enunciado": "Qual foi o principal conflito geopolítico que dividiu o mundo em dois blocos de influência entre 1947 e 1991?",
+        "alternativas": [
+          "Primeira Guerra Mundial",
+          "Guerra Fria",
+          "Segunda Guerra Mundial",
+          "Guerra dos Trinta Anos"
+        ],
+        "indice_correta": 1,
+        "topico": "Conceitos básicos",
+        "explicacao": "A Guerra Fria foi o período de tensão política e ideológica entre os Estados Unidos e a União Soviética."
+      },
+      {
+        "enunciado": "Quais eram os dois sistemas econômicos e ideológicos que se enfrentaram durante a Guerra Fria?",
+        "alternativas": [
+          "Feudalismo e Mercantilismo",
+          "Monarquia e Anarquismo",
+          "Capitalismo e Socialismo",
+          "Absolutismo e Liberalismo"
+        ],
+        "indice_correta": 2,
+        "topico": "Ideologias",
+        "explicacao": "Os EUA lideravam o bloco capitalista, enquanto a União Soviética liderava o bloco socialista."
+      },
+      {
+        "enunciado": "Qual foi o nome da aliança militar liderada pelos Estados Unidos e países da Europa Ocidental?",
+        "alternativas": [
+          "Pacto de Varsóvia",
+          "Organização das Nações Unidas",
+          "Liga das Nações",
+          "Organização do Tratado do Atlântico Norte"
+        ],
+        "indice_correta": 3,
+        "topico": "Alianças militares",
+        "explicacao": "A OTAN foi criada em 1949 como um pacto de defesa mútua entre países do bloco capitalista."
+      },
+      {
+        "enunciado": "Como ficou conhecida a barreira física e simbólica que separava a Alemanha Oriental da Alemanha Ocidental?",
+        "alternativas": [
+          "Muro de Berlim",
+          "Cortina de Ferro",
+          "Linha Maginot",
+          "Muro das Lamentações"
+        ],
+        "indice_correta": 0,
+        "topico": "Símbolos da Guerra Fria",
+        "explicacao": "O Muro de Berlim foi o maior símbolo da divisão entre o mundo capitalista e o socialista."
+      },
+      {
+        "enunciado": "Qual foi a principal estratégia de disputa tecnológica e de prestígio entre os dois blocos?",
+        "alternativas": [
+          "Corrida Naval",
+          "Corrida Espacial",
+          "Corrida pelo Ouro",
+          "Corrida Industrial"
+        ],
+        "indice_correta": 1,
+        "topico": "Corrida Espacial",
+        "explicacao": "A Corrida Espacial foi uma disputa para demonstrar superioridade científica e militar através da exploração do espaço."
+      }
+    ],
+    "id": "29b56d34"
+  },
+  {
+    "data": "%Y-%m-%d %H:%M",
+    "titulo": "Quiz de História: Introdução à Guerra Fria",
+    "acertos": 5,
+    "total": 5,
+    "percentual": 100.0
   }
 ]

@@ -74,6 +74,8 @@ def gerar_feedback_gemini(quiz_titulo: str, acertos: int, total_questoes: int, e
     - Total de Questões: {total_questoes}
 
     O feedback deve ser encorajador, positivo e motivador, destacando o esforço do usuário e incentivando-o a continuar aprendendo.
+    evite usar palavras a ecaracteres genenricos como: "aqui vai uma sugestão", geralmente use "mas não desanime" e voce "dominou o tema", e 
+    "procure revisar" o tema que a pessoa errou, e não use caracteres como "***" "###" e "**" soltos
     """
 
     for modelo in MODELOS:
@@ -220,16 +222,6 @@ def refazer_quiz(quiz_id):
 
         return render_template("erro.html", mensagem="Esse quiz não foi encontrado ou não existe mais."), 404
 
-
-
-
-
-
-
-
-
-
- 
 
 @app.route("/congratulations", methods=["POST"])
 def congratulations():

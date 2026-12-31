@@ -6,7 +6,7 @@
 }
 
 body {
-    background-color: #ffffff; 
+    background-color: #ffffff;
     color: #1f1b24;
     display: flex;
     flex-direction: column;
@@ -23,7 +23,7 @@ header h1 {
 .card-quiz {
     background-color: #ffffff;
     border: 2px solid #f0dcf5;
-    border-radius: 24px; 
+    border-radius: 24px;
     padding: 32px;
     width: 100%;
     max-width: 820px;
@@ -175,32 +175,31 @@ select:focus {
     width: 100%;
     text-align: left;
     padding: 15px 18px;
-    border-radius: 12px;
-    background: #2b2b36;
-    border: 1px solid #3f3f4e;
-    color: #f4f4f5;
+    border-radius: 14px;
+    background-color: #059669;
+    border: none;
+    color: white;
     font-size: 1rem;
+    font-weight: bold;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s;
 }
 
 .alternativa:hover:not(:disabled) {
-    border-color: #6ee7b7;
-    background: rgba(168, 85, 247, 0.16);
-    transform: translateX(4px);
+    background-color: #972668;
 }
 
 
 .alternativa.correta {
     background: rgba(110, 231, 183, 0.18);
-    border-color: #6ee7b7;
+    border: 1px solid #6ee7b7;
     color: #ecfdf5;
     font-weight: 600;
 }
 
 .alternativa.incorreta {
     background: rgba(248, 113, 113, 0.18);
-    border-color: #f87171;
+    border: 1px solid #f87171;
     color: #fef2f2;
 }
 
@@ -244,33 +243,38 @@ select:focus {
 
 .item-cartao {
     aspect-ratio: 1;
-    border-radius: 8px;
-    background: #2b2b36;
-    border: 1px solid #3f3f4e;
-    color: #e4e4e7;
-    font-weight: 600;
+    border-radius: 14px;
+    background-color: #059669;
+    border: none;
+    color: white;
+    font-weight: bold;
     cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.item-cartao:hover {
+    background-color: #972668;
 }
 
 .item-cartao.atual {
-    border-color: #6ee7b7;
+    border: 1px solid #6ee7b7;
     box-shadow: 0 0 0 1px #6ee7b7;
 }
 
 .item-cartao.acerto {
     background: #6ee7b7;
     color: #18181b;
-    border-color: #6ee7b7;
+    border: 1px solid #6ee7b7;
 }
 
 .item-cartao.erro {
     background: #f87171;
     color: #d2d2db;
-    border-color: #f87171;
+    border: 1px solid #f87171;
 }
 
 
-.navegacao-questao { 
+.navegacao-questao {
     display: flex;
     color: #f4f4f5;
     justify-content: space-between;
@@ -293,7 +297,7 @@ select:focus {
 
 /*altera a opacidade do botão quando o mouse passa por cima*/
 .navegacao-questao button:hover {
-    background-color: #5b1878; 
+    background-color: #5b1878;
 }
 
 .navegacao-questao button:disabled {
@@ -418,29 +422,24 @@ select:focus {
 .opçoes button {
     padding: 12px 22px;
 
-    background-color: #343047;
-    color: #f4f1ff;
+    background-color: #059669;
+    color: white;
 
-    border: 1px solid #49415f;
-    border-radius: 10px;
+    border: none;
+    border-radius: 14px;
 
     font-size: 15px;
+    font-weight: bold;
     cursor: pointer;
 
-    transition: 0.25s ease;
+    transition: background-color 0.2s;
 }
 
 
 /* Animação ao passar o mouse */
 
 .opçoes button:hover {
-    background-color: #4a3b65;
-    border-color: #b18cff;
-
-    transform: translateY(-3px);
-
-    box-shadow: 0 5px 15px
-        rgba(177, 140, 255, 0.25);
+    background-color: #972668;
 }
 
 
@@ -454,32 +453,30 @@ select:focus {
 /* Destaque para criar novo quiz */
 
 #btn-novo {
-    background-color: #a77bfa;
+    background-color: #059669;
     color: white;
     border: none;
+    border-radius: 14px;
     font-weight: bold;
 }
 
 #btn-novo:hover {
-    background-color: #bd9bff;
-
-    box-shadow: 0 5px 20px
-        rgba(177, 140, 255, 0.45);
+    background-color: #972668;
 }
 
 
-/* Botão de início mais discreto */
+/* Botão de início */
 
 #btn-inicio {
-    background-color: transparent;
-    border-color: transparent;
-    color: #a9a0bd;
+    background-color: #059669;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-weight: bold;
 }
 
 #btn-inicio:hover {
-    color: #d8b4fe;
-    background-color: transparent;
-    box-shadow: none;
+    background-color: #972668;
 }
 
 
@@ -581,30 +578,13 @@ body.gome-page .container-desempenho .btn-desempenho{
 }
 
 
-
-.home-page button {
-    width: 100%;
-    min-height: 100px;
-    padding: 14px 20px;
-    background: #d5e9dd;
-    color: #1e1e23;
-    border: 1px solid #6b9e89;
-    border-radius: 14px;
-    font: inherit;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-
-
-
 /*titulo*/
 .home-page h1 {
     color: #d6a2ff;
     font-size: clamp(1.6rem, 4vw, 2.8rem);
 }
 
-/*botoes*/
+/* Mantém os tamanhos originais e o visual original em conta e assistente */
 .home-page button {
     width: 100%;
     min-height: 100px;
@@ -621,6 +601,20 @@ body.gome-page .container-desempenho .btn-desempenho{
     cursor: pointer;
 
     transition: 0.2s;
+}
+
+/* Aplica o estilo do "gerar quiz" nos demais botões da home */
+.home-page button:not(.btn-conta):not(.btn-assistent) {
+    background-color: #059669;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.home-page button:not(.btn-conta):not(.btn-assistent):hover {
+    background-color: #972668;
 }
 
 
