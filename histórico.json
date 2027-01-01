@@ -1,148 +1,228 @@
 [
   {
-    "titulo": "Quiz sobre o Kuomintang (KMT)",
+    "titulo": "Quiz sobre o Kuomintang",
     "questoes": [
       {
-        "enunciado": "Qual foi o principal objetivo do Kuomintang ao ser fundado por Sun Yat-sen?",
+        "enunciado": "Qual foi o principal objetivo do Kuomintang ao ser fundado na China no início do século XX?",
         "alternativas": [
-          "Estabelecer uma monarquia absoluta na China",
-          "Promover a modernização, o nacionalismo e a democracia na China",
-          "Apoiar o domínio colonial europeu no território chinês",
-          "Implementar um sistema econômico baseado no feudalismo"
+          "Estabelecer um regime monárquico absoluto",
+          "Derrubar a dinastia Qing e transformar a China em uma república",
+          "Aliar-se ao Japão para conquistar territórios vizinhos",
+          "Promover a restauração do sistema feudal chinês"
         ],
         "indice_correta": 1,
-        "topico": "Fundação do Kuomintang",
-        "explicacao": "O KMT foi criado para derrubar a Dinastia Qing e transformar a China em uma república moderna baseada nos Três Princípios do Povo."
+        "topico": "Origens do Kuomintang",
+        "explicacao": "O Kuomintang, liderado por Sun Yat-sen, buscava modernizar a China e derrubar o regime imperial para instaurar uma república democrática."
       },
       {
-        "enunciado": "Quem assumiu a liderança do Kuomintang após a morte de Sun Yat-sen em 1925?",
+        "enunciado": "Quem é considerado o fundador e principal líder intelectual do Kuomintang em seus primeiros anos?",
         "alternativas": [
-          "Mao Tsé-Tung",
-          "Pu Yi",
+          "Mao Zedong",
           "Chiang Kai-shek",
+          "Sun Yat-sen",
           "Deng Xiaoping"
         ],
         "indice_correta": 2,
-        "topico": "Liderança do KMT",
-        "explicacao": "Chiang Kai-shek tornou-se o líder militar e político do Kuomintang, comandando o Exército Revolucionário Nacional."
+        "topico": "Liderança inicial",
+        "explicacao": "Sun Yat-sen foi o principal articulador da Revolução Xinhai e o fundador do partido, sendo conhecido como o Pai da China Moderna."
       },
       {
-        "enunciado": "Como ficou conhecido o conflito prolongado entre o Kuomintang e o Partido Comunista Chinês?",
+        "enunciado": "Após a morte de Sun Yat-sen, qual líder assumiu o controle militar do Kuomintang e liderou a Expedição do Norte?",
         "alternativas": [
-          "Guerra Civil Chinesa",
-          "Guerra do Ópio",
-          "Revolta dos Boxers",
-          "Revolução Cultural"
+          "Chiang Kai-shek",
+          "Zhou Enlai",
+          "Lin Biao",
+          "Pu Yi"
         ],
         "indice_correta": 0,
-        "topico": "Conflitos Internos",
-        "explicacao": "A Guerra Civil Chinesa foi o embate pelo controle da nação entre os nacionalistas do KMT e os comunistas liderados por Mao Tsé-Tung."
+        "topico": "Ascensão de Chiang Kai-shek",
+        "explicacao": "Chiang Kai-shek assumiu a liderança do partido após 1925 e comandou a unificação da China através da Expedição do Norte."
       },
       {
-        "enunciado": "O que aconteceu com o governo do Kuomintang após sua derrota na Guerra Civil em 1949?",
+        "enunciado": "Qual grupo político foi o principal rival do Kuomintang durante a Guerra Civil Chinesa?",
         "alternativas": [
-          "O partido foi extinto imediatamente",
-          "O governo se rendeu totalmente aos japoneses",
-          "O governo se retirou para a ilha de Taiwan",
-          "O partido fundiu-se com o Partido Comunista"
-        ],
-        "indice_correta": 2,
-        "topico": "Consequências da Guerra Civil",
-        "explicacao": "Após a vitória comunista no continente, as forças do KMT lideradas por Chiang Kai-shek fugiram para Taiwan, onde estabeleceram um governo separado."
-      },
-      {
-        "enunciado": "Qual era o nome dos Três Princípios do Povo, base ideológica do Kuomintang?",
-        "alternativas": [
-          "Monarquia, Religião e Tradição",
-          "Nacionalismo, Democracia e Bem-estar Social",
-          "Comunismo, Coletivismo e Ateísmo",
-          "Imperialismo, Militarismo e Capitalismo"
+          "O Partido Liberal Chinês",
+          "O Partido Comunista da China",
+          "Os monarquistas da dinastia Qing",
+          "O Exército Imperial Japonês"
         ],
         "indice_correta": 1,
-        "topico": "Ideologia do KMT",
-        "explicacao": "Os Três Princípios do Povo foram a base política de Sun Yat-sen para unificar e modernizar a China republicana."
+        "topico": "Guerra Civil Chinesa",
+        "explicacao": "O Kuomintang e o Partido Comunista da China travaram uma longa guerra civil pelo controle do país durante grande parte do século XX."
+      },
+      {
+        "enunciado": "Para onde o governo do Kuomintang se refugiou após ser derrotado pelos comunistas em 1949?",
+        "alternativas": [
+          "Coreia do Sul",
+          "Japão",
+          "Taiwan",
+          "Hong Kong"
+        ],
+        "indice_correta": 2,
+        "topico": "Fim da Guerra Civil",
+        "explicacao": "Após a vitória comunista no continente, as forças do Kuomintang lideradas por Chiang Kai-shek retiraram-se para a ilha de Taiwan."
       }
     ],
-    "id": "7f68aa53"
+    "id": "9a3342dc"
   },
   {
     "data": "%Y-%m-%d %H:%M",
-    "titulo": "Quiz sobre o Kuomintang (KMT)",
-    "acertos": 2,
+    "titulo": "Quiz sobre o Kuomintang",
+    "acertos": 3,
     "total": 5,
-    "percentual": 40.0
+    "percentual": 60.0
   },
   {
-    "titulo": "Quiz de História: Introdução à Guerra Fria",
+    "titulo": "Quiz de Geografia: Conhecendo a Índia",
     "questoes": [
       {
-        "enunciado": "Qual foi o principal conflito geopolítico que dividiu o mundo em dois blocos de influência entre 1947 e 1991?",
+        "enunciado": "Qual é a capital da Índia?",
         "alternativas": [
-          "Primeira Guerra Mundial",
-          "Guerra Fria",
-          "Segunda Guerra Mundial",
-          "Guerra dos Trinta Anos"
+          "Mumbai",
+          "Nova Deli",
+          "Calcutá",
+          "Bangalore"
         ],
         "indice_correta": 1,
-        "topico": "Conceitos básicos",
-        "explicacao": "A Guerra Fria foi o período de tensão política e ideológica entre os Estados Unidos e a União Soviética."
+        "topico": "Localização e Capitais",
+        "explicacao": "Nova Deli é a capital oficial da Índia e o centro político do país."
       },
       {
-        "enunciado": "Quais eram os dois sistemas econômicos e ideológicos que se enfrentaram durante a Guerra Fria?",
+        "enunciado": "Qual é o rio considerado sagrado pelos hindus que atravessa o norte da Índia?",
         "alternativas": [
-          "Feudalismo e Mercantilismo",
-          "Monarquia e Anarquismo",
-          "Capitalismo e Socialismo",
-          "Absolutismo e Liberalismo"
+          "Rio Indo",
+          "Rio Bramaputra",
+          "Rio Ganges",
+          "Rio Nilo"
         ],
         "indice_correta": 2,
-        "topico": "Ideologias",
-        "explicacao": "Os EUA lideravam o bloco capitalista, enquanto a União Soviética liderava o bloco socialista."
+        "topico": "Hidrografia",
+        "explicacao": "O Rio Ganges é central para a cultura e a religião hindu, sendo reverenciado por milhões de fiéis."
       },
       {
-        "enunciado": "Qual foi o nome da aliança militar liderada pelos Estados Unidos e países da Europa Ocidental?",
+        "enunciado": "A Índia está localizada em qual continente?",
         "alternativas": [
-          "Pacto de Varsóvia",
-          "Organização das Nações Unidas",
-          "Liga das Nações",
-          "Organização do Tratado do Atlântico Norte"
+          "África",
+          "Europa",
+          "América",
+          "Ásia"
         ],
         "indice_correta": 3,
-        "topico": "Alianças militares",
-        "explicacao": "A OTAN foi criada em 1949 como um pacto de defesa mútua entre países do bloco capitalista."
+        "topico": "Localização Geográfica",
+        "explicacao": "A Índia é um dos maiores países do continente asiático, ocupando a maior parte do subcontinente indiano."
       },
       {
-        "enunciado": "Como ficou conhecida a barreira física e simbólica que separava a Alemanha Oriental da Alemanha Ocidental?",
+        "enunciado": "Qual é a língua mais falada na Índia, além do inglês, sendo uma das línguas oficiais?",
         "alternativas": [
-          "Muro de Berlim",
-          "Cortina de Ferro",
-          "Linha Maginot",
-          "Muro das Lamentações"
+          "Hindi",
+          "Mandarim",
+          "Árabe",
+          "Japonês"
         ],
         "indice_correta": 0,
-        "topico": "Símbolos da Guerra Fria",
-        "explicacao": "O Muro de Berlim foi o maior símbolo da divisão entre o mundo capitalista e o socialista."
+        "topico": "Cultura e Idiomas",
+        "explicacao": "O hindi é a língua oficial da União Indiana e é falado por uma grande parcela da população."
       },
       {
-        "enunciado": "Qual foi a principal estratégia de disputa tecnológica e de prestígio entre os dois blocos?",
+        "enunciado": "Qual monumento histórico famoso, localizado em Agra, é uma das Sete Maravilhas do Mundo Moderno?",
         "alternativas": [
-          "Corrida Naval",
-          "Corrida Espacial",
-          "Corrida pelo Ouro",
-          "Corrida Industrial"
+          "Coliseu",
+          "Taj Mahal",
+          "Grande Muralha",
+          "Machu Picchu"
         ],
         "indice_correta": 1,
-        "topico": "Corrida Espacial",
-        "explicacao": "A Corrida Espacial foi uma disputa para demonstrar superioridade científica e militar através da exploração do espaço."
+        "topico": "Patrimônio Histórico",
+        "explicacao": "O Taj Mahal foi construído pelo imperador Shah Jahan em memória de sua esposa e é um dos símbolos mais icônicos da Índia."
       }
     ],
-    "id": "29b56d34"
+    "id": "660c7597"
   },
   {
     "data": "%Y-%m-%d %H:%M",
-    "titulo": "Quiz de História: Introdução à Guerra Fria",
-    "acertos": 5,
+    "titulo": "Quiz de Geografia: Conhecendo a Índia",
+    "acertos": 3,
     "total": 5,
-    "percentual": 100.0
+    "percentual": 60.0
+  },
+  {
+    "data": "%Y-%m-%d %H:%M",
+    "titulo": "Quiz de Geografia: Conhecendo a Índia",
+    "acertos": 3,
+    "total": 5,
+    "percentual": 60.0
+  },
+  {
+    "titulo": "Quiz de Português: Conjunções para o 9º Ano",
+    "questoes": [
+      {
+        "enunciado": "Qual das alternativas abaixo apresenta uma conjunção que expressa ideia de oposição?",
+        "alternativas": [
+          "porque",
+          "mas",
+          "e",
+          "portanto"
+        ],
+        "indice_correta": 1,
+        "topico": "Conjunções adversativas",
+        "explicacao": "A conjunção 'mas' é classificada como adversativa, indicando uma relação de contraste ou oposição entre as orações."
+      },
+      {
+        "enunciado": "Na frase 'Estudei muito, logo passarei na prova', a palavra em destaque exerce função de:",
+        "alternativas": [
+          "Adição",
+          "Causa",
+          "Conclusão",
+          "Finalidade"
+        ],
+        "indice_correta": 2,
+        "topico": "Conjunções conclusivas",
+        "explicacao": "A palavra 'logo' é uma conjunção conclusiva, pois indica o resultado ou a consequência lógica do esforço mencionado anteriormente."
+      },
+      {
+        "enunciado": "Qual conjunção completa corretamente a frase: 'Não fui à festa _____ estava muito cansado'?",
+        "alternativas": [
+          "pois",
+          "entretanto",
+          "ou",
+          "contudo"
+        ],
+        "indice_correta": 0,
+        "topico": "Conjunções explicativas",
+        "explicacao": "A conjunção 'pois' é explicativa, sendo utilizada para justificar o motivo de algo ter ocorrido."
+      },
+      {
+        "enunciado": "Assinale a alternativa que contém apenas conjunções aditivas:",
+        "alternativas": [
+          "porém, todavia",
+          "e, nem",
+          "logo, pois",
+          "se, caso"
+        ],
+        "indice_correta": 1,
+        "topico": "Conjunções aditivas",
+        "explicacao": "As conjunções 'e' e 'nem' servem para somar ideias, sendo classificadas como aditivas."
+      },
+      {
+        "enunciado": "Qual das alternativas apresenta uma conjunção que indica alternância?",
+        "alternativas": [
+          "mas",
+          "ou",
+          "porque",
+          "portanto"
+        ],
+        "indice_correta": 1,
+        "topico": "Conjunções alternativas",
+        "explicacao": "A conjunção 'ou' indica que as situações apresentadas são excludentes ou alternativas entre si."
+      }
+    ],
+    "id": "7a94c8b0"
+  },
+  {
+    "data": "%Y-%m-%d %H:%M",
+    "titulo": "Quiz de Português: Conjunções para o 9º Ano",
+    "acertos": 3,
+    "total": 5,
+    "percentual": 60.0
   }
 ]

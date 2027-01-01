@@ -1,6 +1,7 @@
 import json
 import os
 import uuid
+import plotly.express as px
 from dotenv import load_dotenv
 from flask import Flask, flash, redirect, url_for, render_template, request
 from google import genai
@@ -163,7 +164,7 @@ def config_quiz():
 
 def allowed_file(filename):
     return '.' in filename and \
-           filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+           filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS #f iltro de segurança para fazer upload de arquivos
 
 @app.route("/biblioteca", methods=['GET', 'POST'])
 def upload_file():
@@ -208,7 +209,7 @@ def gerar_quiz():
 
 
 
-@app.route("/quiz/<quiz_id>")
+@app.route("/quiz/<quiz_id>") #opção de refazer o quiz
 def refazer_quiz(quiz_id):
     if not os.path.exists(ARQUIVO_QUESTOES):
         return render_template ("erro.html", mensagem="Histórico de quizzes não encontrado."), 404
@@ -223,13 +224,12 @@ def refazer_quiz(quiz_id):
         return render_template("erro.html", mensagem="Esse quiz não foi encontrado ou não existe mais."), 404
 
 
+
 @app.route("/congratulations", methods=["POST"])
 def congratulations():
-    print("1 - FORM CRU:", dict(request.form))
 
     dados = json.loads(request.form.get("dados_resultado", "{}"))
 
-    print("2 -  DADOS JSON:", dados)
 
     dados = json.loads(request.form.get("dados_quiz", "{}"))
     quiz_id = dados.get("quiz_id", "")
@@ -238,7 +238,6 @@ def congratulations():
     total = int(dados.get("total", 0))
     erros = dados.get("erros", [])
 
-    print("3 - DADOS EXTRAÍDOS:", titulo, acertos, total, erros)
 
     registro = {
         "data": ("%Y-%m-%d %H:%M"),
@@ -260,7 +259,86 @@ def congratulations():
         erros=erros,
         quiz_id= quiz_id,
     )
- 
+
+
+
+
+
+@app.route("/desempenho")
+def desempenho():
+    if os.path.exists(ARQUIVO_QUESTOES):
+        with open(ARQUIVO_QUESTOES, "r", encoding="utf-8") as arquivo:
+            historico = json.load(arquivo)
+    else:
+        historico = []
+
+    # Filtra apenas os quizzes concluídos (ignora os gerados com "questoes")
+    resultados = [item for item in historico if "percentual" in item]
+
+    if not resultados:
+        return render_template(
+            "desempenho.html",
+            grafico_tempo=None,
+            grafico_materias=None,
+        )
+
+    notas = [item["percentual"] for item in resultados]
+    # Usa "materia" se existir; caso contrário, cai para "titulo"
+    rotulos = [
+        item.get("materia")
+        for item in resultados
+    ]
+    tentativas = list(range(1, len(notas) + 1))
+
+    fig_tempo = px.line(
+        x=tentativas,
+        y=notas,
+        labels={"x": "Tentativa", "y": "Nota (%)"},
+        title="Desempenho ao longo do tempo",
+        markers=False,
+    )
+    fig_tempo.update_yaxes(range=[0, 105])
+    grafico_tempo = fig_tempo.to_html(
+        full_html=False,
+        include_plotlyjs="cdn" \
+        "",
+        config={"displayModeBar": False},
+    )
+
+    notas_por_categoria = {}
+    for item in resultados:
+        chave = item.get("materia") or item.get("titulo", "Sem título")
+        if chave not in notas_por_categoria:
+            notas_por_categoria[chave] = []
+        notas_por_categoria[chave].append(item["percentual"])
+
+    categorias = list(notas_por_categoria.keys())
+    medias = [
+        round(sum(lista) / len(lista), 1)
+        for lista in notas_por_categoria.values()
+    ]
+
+    fig_materias = px.bar(
+        x=categorias,
+        y=medias,
+        labels={"x": "Matéria / Quiz", "y": "Média (%)"},
+        title="Média por matéria",
+    )
+    fig_materias.update_yaxes(range=[0, 100])
+    grafico_materias_html = fig_materias.to_html(
+        full_html=False,
+        include_plotlyjs=False,
+        config={"displayModeBar": False},
+    )
+
+    return render_template(
+        "desempenho.html",
+        grafico_tempo=grafico_tempo,
+        grafico_materias=grafico_materias_html,
+    )
+
+
+
 
 
 

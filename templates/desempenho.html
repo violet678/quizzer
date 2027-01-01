@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Desempenho</title>
+</head>
+<body>
+    {% if grafico_tempo and grafico_materias %}
+        <div class="grafico-materia-card">
+            {{ grafico_materias | safe }}
+        </div>
+
+        <div class="grafico-tempo-card">
+            {{ grafico_tempo | safe }}
+        </div>
+    {% else %}
+        <p>Nenhum dado disponível para exibir o gráfico.</p>
+    {% endif %}
+</body>
+</html>
